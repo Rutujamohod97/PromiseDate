@@ -1,0 +1,118 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public-safe operator or planner profile without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["OWNER_ADMIN", "PRODUCTION_PLANNER", "OPERATOR", "VIEWER"] },
+        "organizationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "organizationId", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII record for user contact email.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "email", "updatedAt"]
+    },
+    "FactoryWorkspace": {
+      "title": "FactoryWorkspace",
+      "description": "Persisted factory configuration, resources, products, routes, materials, and customer orders.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "factoryName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "factoryCode": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "timezone": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "currency": { "type": "string", "minLength": 1, "maxLength": 12 },
+        "planningHorizonDays": { "type": "number" },
+        "riskBufferHours": { "type": "number" },
+        "workspaceData": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "factoryName",
+        "factoryCode",
+        "timezone",
+        "currency",
+        "planningHorizonDays",
+        "riskBufferHours",
+        "workspaceData",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedScenario": {
+      "title": "SavedScenario",
+      "description": "Saved DisruptionOS scenario with disruption events and recovery strategy rankings.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "scenarioName": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "primaryDisruptionType": {
+          "type": "string",
+          "enum": ["MACHINE_BREAKDOWN", "MACHINE_MAINTENANCE", "MATERIAL_DELAY", "SHIFT_SHORTAGE", "URGENT_ORDER"]
+        },
+        "status": { "type": "string", "enum": ["DRAFT", "ANALYZED", "APPROVED", "APPLIED"] },
+        "recommendedStrategy": {
+          "type": "string",
+          "enum": ["BASELINE", "DISRUPTED", "ALTERNATIVE_MACHINE", "OVERTIME", "REPRIORITIZATION", "COMBINED"]
+        },
+        "selectedRecoveryStrategy": {
+          "type": "string",
+          "enum": ["BASELINE", "DISRUPTED", "ALTERNATIVE_MACHINE", "OVERTIME", "REPRIORITIZATION", "COMBINED"]
+        },
+        "decisionExplanation": { "type": "string", "maxLength": 1500 },
+        "scenarioData": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "workspaceId",
+        "scenarioName",
+        "description",
+        "primaryDisruptionType",
+        "status",
+        "recommendedStrategy",
+        "selectedRecoveryStrategy",
+        "decisionExplanation",
+        "scenarioData",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public-safe user profile documents."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Strictly isolated PII contact data readable only by owner or admin."
+    },
+    "/workspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/FactoryWorkspace" },
+      "description": "Owner-isolated manufacturing factory workspaces."
+    },
+    "/workspaces/{workspaceId}/scenarios/{scenarioId}": {
+      "schema": { "$ref": "#/entities/SavedScenario" },
+      "description": "DisruptionOS simulation scenarios scoped under parent workspace."
+    }
+  }
+}

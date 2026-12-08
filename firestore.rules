@@ -1,0 +1,243 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Hardened Global Helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser()
+        && request.auth.token.email == 'souravkalevbk@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin()
+        || (isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    // Validation Blueprints
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'role', 'organizationId', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'role', 'organizationId', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && data.role is string && data.role in ['OWNER_ADMIN', 'PRODUCTION_PLANNER', 'OPERATOR', 'VIEWER']
+        && isValidId(data.organizationId)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPrivateInfo(data) {
+      return data.keys().hasAll(['ownerId', 'email', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'email', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWorkspace(data) {
+      return data.keys().hasAll([
+          'ownerId', 'factoryName', 'factoryCode', 'timezone', 'currency',
+          'planningHorizonDays', 'riskBufferHours', 'workspaceData', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'factoryName', 'factoryCode', 'timezone', 'currency',
+          'planningHorizonDays', 'riskBufferHours', 'workspaceData', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.factoryName is string && data.factoryName.size() >= 1 && data.factoryName.size() <= 160
+        && data.factoryCode is string && data.factoryCode.size() >= 1 && data.factoryCode.size() <= 64
+        && data.timezone is string && data.timezone.size() >= 1 && data.timezone.size() <= 64
+        && data.currency is string && data.currency.size() >= 1 && data.currency.size() <= 12
+        && data.planningHorizonDays is number && data.planningHorizonDays >= 1 && data.planningHorizonDays <= 365
+        && data.riskBufferHours is number && data.riskBufferHours >= 0 && data.riskBufferHours <= 168
+        && data.workspaceData is map
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidScenario(data, workspaceId) {
+      return data.keys().hasAll([
+          'ownerId', 'workspaceId', 'scenarioName', 'description',
+          'primaryDisruptionType', 'status', 'recommendedStrategy',
+          'selectedRecoveryStrategy', 'decisionExplanation', 'scenarioData',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'workspaceId', 'scenarioName', 'description',
+          'primaryDisruptionType', 'status', 'recommendedStrategy',
+          'selectedRecoveryStrategy', 'decisionExplanation', 'scenarioData',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isValidId(data.workspaceId)
+        && data.workspaceId == workspaceId
+        && data.scenarioName is string && data.scenarioName.size() >= 1 && data.scenarioName.size() <= 180
+        && data.description is string && data.description.size() <= 1000
+        && data.primaryDisruptionType is string
+        && data.primaryDisruptionType in ['MACHINE_BREAKDOWN', 'MACHINE_MAINTENANCE', 'MATERIAL_DELAY', 'SHIFT_SHORTAGE', 'URGENT_ORDER']
+        && data.status is string && data.status in ['DRAFT', 'ANALYZED', 'APPROVED', 'APPLIED']
+        && data.recommendedStrategy is string
+        && data.recommendedStrategy in ['BASELINE', 'DISRUPTED', 'ALTERNATIVE_MACHINE', 'OVERTIME', 'REPRIORITIZATION', 'COMBINED']
+        && data.selectedRecoveryStrategy is string
+        && data.selectedRecoveryStrategy in ['BASELINE', 'DISRUPTED', 'ALTERNATIVE_MACHINE', 'OVERTIME', 'REPRIORITIZATION', 'COMBINED']
+        && data.decisionExplanation is string && data.decisionExplanation.size() <= 1500
+        && data.scenarioData is map
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Admins registry (strictly admin-readable only)
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (isOwner(adminId) || isAdmin());
+      allow list, write: if false;
+    }
+
+    // User Profiles (non-PII)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().role == 'PRODUCTION_PLANNER'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin()
+          || (
+            isOwner(userId)
+            && incoming().role == existing().role
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+
+      // Strictly isolated PII subcollection
+      match /private/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && (isOwner(userId) || isAdmin());
+        allow list: if false;
+        allow create: if isValidId(userId)
+          && isValidId(docId)
+          && isOwner(userId)
+          && isValidPrivateInfo(incoming())
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId)
+          && isValidId(docId)
+          && isOwner(userId)
+          && isValidPrivateInfo(incoming())
+          && incoming().ownerId == existing().ownerId
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(docId) && (isOwner(userId) || isAdmin());
+      }
+    }
+
+    // Factory Workspaces
+    match /workspaces/{workspaceId} {
+      allow get: if isValidId(workspaceId) && (isAdmin() || (isVerifiedUser() && existing().ownerId == request.auth.uid));
+      allow list: if isVerifiedUser() && (isAdmin() || existing().ownerId == request.auth.uid);
+      allow create: if isValidId(workspaceId)
+        && isVerifiedUser()
+        && isValidWorkspace(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(workspaceId)
+        && isVerifiedUser()
+        && isValidWorkspace(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin()
+          || (
+            existing().ownerId == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'factoryName', 'factoryCode', 'timezone', 'currency',
+              'planningHorizonDays', 'riskBufferHours', 'workspaceData', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isValidId(workspaceId) && (isAdmin() || (isVerifiedUser() && existing().ownerId == request.auth.uid));
+
+      // DisruptionOS Scenarios Subcollection (Master Gate checks parent workspace owner)
+      match /scenarios/{scenarioId} {
+        function parentWorkspaceOwned() {
+          return exists(/databases/$(database)/documents/workspaces/$(workspaceId))
+            && get(/databases/$(database)/documents/workspaces/$(workspaceId)).data.ownerId == request.auth.uid;
+        }
+
+        allow get: if isValidId(workspaceId) && isValidId(scenarioId)
+          && isVerifiedUser()
+          && (isAdmin() || (existing().ownerId == request.auth.uid && parentWorkspaceOwned()));
+        allow list: if isValidId(workspaceId)
+          && isVerifiedUser()
+          && (isAdmin() || (existing().ownerId == request.auth.uid && parentWorkspaceOwned()));
+        allow create: if isValidId(workspaceId) && isValidId(scenarioId)
+          && isVerifiedUser()
+          && isValidScenario(incoming(), workspaceId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentWorkspaceOwned();
+        allow update: if isValidId(workspaceId) && isValidId(scenarioId)
+          && isVerifiedUser()
+          && isValidScenario(incoming(), workspaceId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().workspaceId == existing().workspaceId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && existing().status != 'APPLIED'
+          && (
+            isAdmin()
+            || (
+              existing().ownerId == request.auth.uid
+              && parentWorkspaceOwned()
+              && (
+                incoming().diff(existing()).affectedKeys().hasOnly(['selectedRecoveryStrategy', 'status', 'updatedAt'])
+                || incoming().diff(existing()).affectedKeys().hasOnly(['scenarioName', 'description', 'scenarioData', 'decisionExplanation', 'recommendedStrategy', 'selectedRecoveryStrategy', 'status', 'updatedAt'])
+              )
+            )
+          );
+        allow delete: if isValidId(workspaceId) && isValidId(scenarioId)
+          && isVerifiedUser()
+          && (isAdmin() || (existing().ownerId == request.auth.uid && parentWorkspaceOwned()));
+      }
+    }
+  }
+}

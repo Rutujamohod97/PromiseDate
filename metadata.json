@@ -1,0 +1,6 @@
+{
+  "name": "PromiseDate — Production Intelligence & Disruption Recovery",
+  "description": "Industrial decision-intelligence platform combining finite-capacity production scheduling, delivery-date feasibility analysis, and DisruptionOS recovery optimization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

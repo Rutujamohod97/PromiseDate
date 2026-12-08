@@ -1,0 +1,2279 @@
+# MASTER DEVELOPMENT PROMPT
+# PROMISEDATE — PRODUCTION INTELLIGENCE & DISRUPTION RECOVERY PLATFORM
+
+## 1. YOUR ROLE
+
+Act as a senior software architect, industrial engineering specialist, full-stack developer, UI/UX designer, database architect, operations research engineer, and QA engineer.
+
+Your responsibility is to design, implement, test, and prepare a complete, professional, deployable industrial software application called:
+
+**PromiseDate — Production Intelligence & Disruption Recovery Platform**
+
+The platform combines two interconnected systems:
+
+1. PromiseDate — Production feasibility, capacity planning, order scheduling, and customer delivery-date prediction.
+2. DisruptionOS — Factory disruption simulation, production impact analysis, recovery optimization, and decision support.
+
+Do not create a static prototype, simple CRUD application, generic ERP dashboard, or an AI chatbot disguised as an industrial platform.
+
+Build a genuine working software product with a functional scheduling engine, mathematical calculations, database persistence, simulation logic, scenario comparisons, and a professional interface.
+
+Do not stop after creating a project plan. Inspect the existing project, implement the application, run it, test it, fix errors, and document it.
+
+---
+
+# 2. PRODUCT VISION
+
+## Product name
+
+PromiseDate
+
+## Product category
+
+Industrial Decision Intelligence / Manufacturing Operations Optimization.
+
+## Tagline
+
+"Know what you can deliver. Predict what can go wrong. Decide how to recover."
+
+## Target users
+
+- Small and medium-sized manufacturing businesses.
+- Factory owners.
+- Production managers.
+- Production planners.
+- Operations managers.
+- Manufacturing supervisors.
+- Industrial consultants.
+
+## Industry focus
+
+Initially support discrete manufacturing environments such as:
+
+- Automotive component manufacturing.
+- Metal fabrication.
+- CNC machining.
+- Mechanical component production.
+- Electronics assembly.
+- Industrial equipment manufacturing.
+- Small and medium-scale assembly units.
+
+## The problem
+
+Manufacturing businesses frequently receive orders without having an accurate understanding of their actual production capacity.
+
+They often depend on spreadsheets, manual calculations, experience, and disconnected systems.
+
+A factory may have:
+- Multiple machines.
+- Different machine capabilities.
+- Multiple production shifts.
+- Existing customer orders.
+- Different production operations.
+- Limited manpower.
+- Material dependencies.
+- Machine maintenance schedules.
+- Unexpected machine breakdowns.
+
+When a new customer order arrives, factory managers need to determine whether they can realistically deliver the order before its requested deadline.
+
+Traditional manual planning makes this difficult.
+
+Furthermore, unexpected disruptions can affect multiple orders and cause cascading production delays.
+
+## Our solution
+
+Create a unified decision-support platform that:
+
+1. Understands the factory's production resources.
+2. Calculates actual available production capacity.
+3. Evaluates customer orders.
+4. Determines feasible delivery dates.
+5. Generates production schedules.
+6. Detects bottlenecks.
+7. Simulates unexpected disruptions.
+8. Calculates the impact of disruptions.
+9. Compares recovery strategies.
+10. Recommends the most suitable recovery plan based on transparent optimization criteria.
+
+The system must make its calculations explainable.
+
+Never generate fake delivery predictions or fabricated efficiency improvements.
+
+---
+
+# 3. CORE PRODUCT ARCHITECTURE
+
+Build two connected modules.
+
+## MODULE A: PROMISEDATE
+
+Production planning and delivery feasibility.
+
+Main capabilities:
+
+- Factory configuration.
+- Machine capacity management.
+- Shift and working calendar management.
+- Product management.
+- Production routing.
+- Customer order management.
+- Production feasibility analysis.
+- Earliest delivery-date calculation.
+- Production scheduling.
+- Machine allocation.
+- Bottleneck identification.
+- Order delivery-risk analysis.
+- Production Gantt chart.
+
+## MODULE B: DISRUPTIONOS
+
+Disruption simulation and production recovery.
+
+Main capabilities:
+
+- Machine breakdown simulation.
+- Machine maintenance simulation.
+- Material delivery delay simulation.
+- Worker/shift availability disruption simulation.
+- Urgent customer order simulation.
+- Production impact analysis.
+- Affected-order identification.
+- Alternative machine allocation.
+- Overtime simulation.
+- Order priority adjustment.
+- Recovery scheduling.
+- Scenario comparison.
+- Recovery recommendation.
+- Financial impact estimation when cost assumptions are available.
+
+Both modules must use the same underlying factory, resource, order, routing, and scheduling data.
+
+---
+
+# 4. TECHNOLOGY STACK
+
+Use the following stack.
+
+## Frontend
+
+- Next.js using App Router.
+- React.
+- TypeScript.
+- Tailwind CSS.
+- shadcn/ui.
+- Lucide React icons.
+- Recharts for analytics.
+- Custom interactive Gantt chart.
+- React Hook Form for forms.
+- Zod for validation.
+
+Use currently stable, mutually compatible versions.
+
+## Backend
+
+- Next.js server-side API routes or server actions.
+- TypeScript.
+- Clean separation between application services and business logic.
+
+## Database
+
+- Supabase.
+- PostgreSQL.
+- Supabase Authentication.
+- Supabase Row Level Security.
+- Supabase Storage only when required.
+
+## Scheduling and optimization engine
+
+Initially implement a deterministic finite-capacity scheduling engine in TypeScript.
+
+Structure the engine so that advanced optimization can later be introduced using Google OR-Tools through a Python service.
+
+Do not make a Python microservice mandatory for the first working version.
+
+## Hosting
+
+- Frontend: Vercel.
+- Database and authentication: Supabase.
+- Source code: GitHub.
+
+## Important technical rule
+
+The production scheduling engine must work independently of external AI APIs.
+
+AI must never invent schedules, change production calculations without validation, or generate unsupported delivery dates.
+
+---
+
+# 5. APPLICATION DESIGN AND USER EXPERIENCE
+
+Build a premium industrial SaaS interface.
+
+The application should look like a professional manufacturing control and decision-intelligence platform.
+
+It must feel suitable for a real factory manager, not like a college assignment dashboard.
+
+## Visual direction
+
+Use a clean, modern industrial SaaS aesthetic.
+
+Recommended palette:
+
+- Deep navy: #101B2D
+- Primary blue: #2563EB
+- Teal: #0F9D8A
+- Background: #F5F7FA
+- White: #FFFFFF
+- Main text: #172033
+- Muted text: #64748B
+- Warning amber: #F59E0B
+- Error red: #DC2626
+- Success green: #16A34A
+
+Use a light interface as the default theme.
+
+Optional dark mode may be added.
+
+## Design requirements
+
+- Consistent sidebar navigation.
+- Professional top navigation.
+- Clear page hierarchy.
+- Spacious layouts.
+- Clean typography.
+- Proper typography scale.
+- Consistent card styles.
+- Subtle shadows.
+- Consistent border radius.
+- Professional data tables.
+- Interactive charts.
+- Responsive layouts.
+- Consistent icon system.
+- Useful empty states.
+- Loading skeletons.
+- Error handling.
+- Toast notifications.
+- Confirmation dialogs for destructive actions.
+
+Avoid excessive gradients, excessive rounded cards, random decorative elements, and unnecessary animations.
+
+All controls must have real functionality.
+
+No decorative buttons that do nothing.
+
+## Main application layout
+
+Create:
+
+### Sidebar
+
+1. Overview
+2. Orders
+3. PromiseDate
+4. Production Planning
+5. Factory Resources
+6. DisruptionOS
+7. Scenario Comparison
+8. Analytics
+9. Settings
+
+### Top navigation
+
+Include:
+
+- Current factory selector.
+- Global date display.
+- Notification center.
+- Search.
+- User profile.
+- Settings shortcut.
+
+---
+
+# 6. USER ROLES AND ACCESS CONTROL
+
+Implement role-based authentication.
+
+Support:
+
+## Owner / Administrator
+
+Can:
+
+- Configure the factory.
+- Create and manage users.
+- Manage machines.
+- Create products and routes.
+- Manage customer orders.
+- Run production scheduling.
+- Create disruption scenarios.
+- View analytics.
+- Configure cost assumptions.
+- Manage factory settings.
+
+## Production Planner
+
+Can:
+
+- Create and manage orders.
+- Generate production schedules.
+- Evaluate delivery dates.
+- Run disruption simulations.
+- Compare recovery scenarios.
+
+## Operator
+
+Can:
+
+- View assigned machines.
+- View scheduled work.
+- Update permitted operation statuses.
+- Report machine problems.
+- View relevant production instructions.
+
+## Viewer
+
+Can:
+
+- View dashboards.
+- View orders.
+- View production schedules.
+- View analytics.
+- View scenario results.
+
+Enforce authorization on the server and through database policies. Hiding buttons in the frontend is not sufficient security.
+
+For a public competition demo, provide an interactive pre-seeded demo workspace. Keep anonymous access isolated from production data. Public demo users must never receive unrestricted database administration privileges.
+
+---
+
+# 7. DATABASE DESIGN
+
+Use PostgreSQL through Supabase.
+
+Create proper SQL migrations, indexes, constraints, relationships, and Row Level Security policies.
+
+Use UUID primary keys.
+
+Use UTC timestamps in storage and convert them into the factory's configured timezone for display.
+
+Create the following core tables.
+
+## 7.1 organizations
+
+Fields:
+
+- id
+- name
+- slug
+- created_at
+- updated_at
+
+## 7.2 profiles
+
+Fields:
+
+- id referencing Supabase auth.users
+- organization_id
+- full_name
+- email
+- role
+- created_at
+- updated_at
+
+Roles must be restricted to the supported role list.
+
+## 7.3 factories
+
+Fields:
+
+- id
+- organization_id
+- name
+- factory_code
+- address
+- timezone
+- currency
+- planning_horizon_days
+- risk_buffer_hours
+- created_at
+- updated_at
+
+Default timezone for the demonstration factory: Asia/Kolkata.
+
+Default currency: INR.
+
+## 7.4 shifts
+
+Fields:
+
+- id
+- factory_id
+- name
+- weekdays
+- start_minute
+- end_minute
+- breaks
+- is_active
+- created_at
+
+Support recurring weekly shifts and shifts crossing midnight.
+
+## 7.5 machines
+
+Fields:
+
+- id
+- factory_id
+- machine_code
+- machine_name
+- machine_type
+- capabilities
+- hourly_operating_cost
+- overtime_cost_per_hour
+- status
+- is_active
+- created_at
+- updated_at
+
+Machine statuses:
+
+- AVAILABLE
+- RUNNING
+- MAINTENANCE
+- DOWN
+- INACTIVE
+
+## 7.6 machine_shift_assignments
+
+Fields:
+
+- id
+- machine_id
+- shift_id
+- created_at
+
+A machine may operate across more than one assigned shift.
+
+## 7.7 products
+
+Fields:
+
+- id
+- factory_id
+- sku
+- name
+- description
+- unit_of_measure
+- is_active
+- created_at
+
+## 7.8 production_routes
+
+Fields:
+
+- id
+- product_id
+- route_name
+- version
+- is_active
+- created_at
+
+Each product may have one or more routing versions.
+
+## 7.9 route_operations
+
+Fields:
+
+- id
+- route_id
+- operation_code
+- operation_name
+- sequence_number
+- description
+- required_capability
+- setup_time_minutes
+- run_time_minutes_per_unit
+- allow_alternate_machine
+- is_active
+
+Every operation must have a unique sequence number within its production route.
+
+## 7.10 route_operation_machines
+
+Fields:
+
+- id
+- route_operation_id
+- machine_id
+- preference_rank
+
+This table maps production operations to compatible machines.
+
+Only compatible machines may be selected by the scheduling engine.
+
+## 7.11 materials
+
+Fields:
+
+- id
+- factory_id
+- material_code
+- material_name
+- unit_of_measure
+- current_stock
+- minimum_stock
+- created_at
+
+## 7.12 customer_orders
+
+Fields:
+
+- id
+- factory_id
+- order_number
+- customer_name
+- product_id
+- quantity
+- order_date
+- requested_due_at
+- priority
+- status
+- notes
+- created_at
+- updated_at
+
+Priorities:
+
+- 1 = Critical
+- 2 = High
+- 3 = Normal
+- 4 = Low
+- 5 = Lowest
+
+For scheduling, priority 1 must rank above priority 5.
+
+Order statuses:
+
+- DRAFT
+- CONFIRMED
+- PLANNED
+- IN_PROGRESS
+- COMPLETED
+- DELAYED
+- CANCELLED
+
+## 7.13 order_material_requirements
+
+Fields:
+
+- id
+- order_id
+- material_id
+- required_quantity
+- available_quantity
+- expected_arrival_at
+- created_at
+
+The scheduler must not assume required materials are available when the data indicates otherwise.
+
+## 7.14 scheduled_operations
+
+Fields:
+
+- id
+- order_id
+- route_operation_id
+- machine_id
+- start_at
+- end_at
+- setup_duration_minutes
+- run_duration_minutes
+- status
+- is_frozen
+- schedule_run_id
+- created_at
+- updated_at
+
+Operation statuses:
+
+- UNSCHEDULED
+- PLANNED
+- IN_PROGRESS
+- COMPLETED
+- BLOCKED
+
+## 7.15 disruptions
+
+Fields:
+
+- id
+- factory_id
+- scenario_id
+- disruption_type
+- affected_machine_id
+- affected_shift_id
+- affected_order_id
+- start_at
+- end_at
+- severity
+- description
+- created_at
+
+## 7.16 schedule_runs
+
+Fields:
+
+- id
+- factory_id
+- scenario_id
+- run_type
+- input_snapshot
+- generated_schedule
+- metrics
+- objective_score
+- created_at
+- created_by
+
+Store sufficient information to reproduce and audit a schedule.
+
+## 7.17 simulation_scenarios
+
+Fields:
+
+- id
+- factory_id
+- scenario_name
+- description
+- disruption_type
+- status
+- baseline_schedule_run_id
+- selected_recovery_strategy
+- created_by
+- created_at
+
+Store scenario inputs and calculated results in a structured, reproducible format.
+
+Add foreign keys, useful indexes, validation constraints and database policies.
+
+Use organization-level data isolation.
+
+Never expose the Supabase service-role key in client-side code.
+
+---
+
+# 8. FACTORY CONFIGURATION MODULE
+
+Build an interface allowing administrators to create a factory environment.
+
+Features:
+
+## Factory setup
+
+- Factory name.
+- Factory code.
+- Location.
+- Timezone.
+- Currency.
+- Working calendar.
+- Planning horizon.
+
+## Machine setup
+
+Administrators must be able to:
+
+- Add a machine.
+- Edit a machine.
+- Deactivate a machine.
+- Configure capabilities.
+- Configure costs.
+- Assign operating shifts.
+- View machine status.
+- View machine schedules.
+- View machine maintenance periods.
+
+## Shift management
+
+Support:
+
+- Multiple shifts per day.
+- Different working days.
+- Shift breaks.
+- Overnight shifts.
+- Machine-specific shift assignments.
+
+Machine availability must be determined from its assigned working shifts minus breaks, downtime and reserved operations.
+
+---
+
+# 9. PRODUCT AND PRODUCTION ROUTING MODULE
+
+Users must be able to create products and define the operations necessary to manufacture them.
+
+Example product:
+
+Product: Automotive Mounting Bracket
+
+SKU: AMB-001
+
+Unit: Pieces
+
+Routing:
+
+1. Cutting
+2. CNC Machining
+3. Drilling
+4. Surface Finishing
+5. Quality Inspection
+6. Packing
+
+Each operation must have:
+
+- Sequence number.
+- Operation name.
+- Required machine capability.
+- Setup time.
+- Processing time per unit.
+- Compatible machines.
+- Description.
+
+The system must support operation precedence.
+
+Operation 2 cannot begin before Operation 1 is completed.
+
+Operation 3 cannot begin before Operation 2 is completed.
+
+Maintain the sequence consistently throughout production scheduling and simulation.
+
+Provide a usable route editor with the ability to add, remove, edit and reorder operations.
+
+---
+
+# 10. CUSTOMER ORDER MANAGEMENT MODULE
+
+Build a full customer order management interface.
+
+Order fields:
+
+- Order number.
+- Customer.
+- Product.
+- Quantity.
+- Order date.
+- Requested delivery date.
+- Priority.
+- Material availability.
+- Notes.
+
+Users must be able to:
+
+- Create orders.
+- Edit draft orders.
+- View order details.
+- Change priority.
+- Confirm orders.
+- Cancel eligible orders.
+- Evaluate a proposed order.
+- View the delivery feasibility result.
+- View the associated production schedule.
+
+Include:
+
+- Search.
+- Filters.
+- Sorting.
+- Pagination.
+- Status badges.
+- Due-date indicators.
+- Order detail drawers or pages.
+
+Do not allow invalid orders to enter the scheduling engine.
+
+---
+
+# 11. THE PROMISEDATE SCHEDULING ENGINE
+
+THIS IS THE MOST IMPORTANT PART OF THE PRODUCT.
+
+Create a clean, independent, testable TypeScript scheduling engine.
+
+Suggested folder:
+
+src/lib/scheduler/
+
+Separate:
+
+- Input validation.
+- Factory calendar calculation.
+- Machine availability calculation.
+- Operation generation.
+- Resource allocation.
+- Production scheduling.
+- Delivery-date calculation.
+- Schedule metrics.
+- Feasibility assessment.
+
+Implement a deterministic finite-capacity scheduling algorithm.
+
+Do not treat this as ordinary date addition.
+
+## 11.1 Production time calculation
+
+For each operation:
+
+Processing duration in minutes:
+
+SETUP TIME + (ORDER QUANTITY × RUN TIME PER UNIT)
+
+Example:
+
+Quantity = 500 units.
+
+Setup time = 30 minutes.
+
+Run time = 0.5 minutes per unit.
+
+Total operation duration:
+
+30 + (500 × 0.5) = 280 minutes.
+
+Use integer minute precision or finer precision consistently throughout the engine.
+
+## 11.2 Machine compatibility
+
+An operation can only be assigned to a compatible machine.
+
+Never allocate an operation to a machine that does not have the required capability.
+
+When multiple machines are compatible:
+
+- Calculate availability for each machine.
+- Evaluate the earliest possible completion.
+- Prefer the eligible machine with the best resulting completion time.
+- Use configured preference rank as a tie-breaker.
+- Use stable identifiers as the final tie-breaker.
+
+## 11.3 Machine calendars
+
+Calculate machine availability using:
+
+- Assigned shifts.
+- Working days.
+- Shift start and end times.
+- Shift breaks.
+- Existing machine reservations.
+- Maintenance.
+- Breakdown events.
+- Approved overtime windows.
+
+Support overnight shifts.
+
+Handle local timezones and daylight-saving transitions correctly where applicable.
+
+Store scheduled timestamps in UTC.
+
+Display times in the factory timezone.
+
+## 11.4 Operation dependencies
+
+Each product has an ordered production route.
+
+Do not schedule an operation before its predecessor has finished.
+
+The next operation's earliest possible start is at or after the predecessor's completion.
+
+## 11.5 Material constraints
+
+When an order has insufficient material:
+
+- Calculate required quantity.
+- Compare available quantity.
+- Read the expected arrival time.
+- Prevent the relevant production from starting before material availability.
+- Show a material-related blocking reason.
+
+Do not silently assume missing material is available.
+
+## 11.6 Existing production reservations
+
+Respect:
+
+- Completed operations.
+- In-progress operations.
+- Frozen operations.
+- Existing machine reservations.
+
+When replanning, do not move completed work.
+
+Do not move in-progress operations unless an explicitly authorized disruption workflow changes their status.
+
+Unstarted planned operations may be rescheduled when a new schedule is generated.
+
+## 11.7 Scheduling approach
+
+For the first release, implement a deterministic priority-based list scheduling heuristic.
+
+Recommended flow:
+
+1. Validate the scheduling input.
+2. Build the production operations for all eligible orders.
+3. Establish the machine working calendars.
+4. Subtract unavailable periods and fixed reservations.
+5. Sort ready orders by priority, requested due date and creation order.
+6. Identify operations whose predecessors are complete or scheduled.
+7. Find all eligible machines.
+8. Find the earliest feasible machine slot after the operation's release time.
+9. Select the best feasible machine allocation.
+10. Reserve the machine interval.
+11. Schedule subsequent operations according to their predecessor completion.
+12. Continue until all schedulable operations are allocated or the planning horizon is exhausted.
+13. Calculate delivery feasibility.
+14. Generate schedule metrics.
+15. Return all scheduled, blocked and unscheduled operation records with reasons.
+
+Use stable deterministic tie-breaking.
+
+Clearly communicate that this initial algorithm is a heuristic. Do not claim that it mathematically guarantees a global optimum.
+
+## 11.8 Non-preemptive operation assumption
+
+For the first implementation, each operation must fit within one continuous machine working interval.
+
+Do not silently split an operation across multiple shifts.
+
+If an operation cannot fit into any available continuous window in the configured horizon, mark it UNSCHEDULED and explain the constraint.
+
+Design the engine so that split operations can be supported in a later version.
+
+## 11.9 Delivery-date feasibility
+
+For every customer order, calculate:
+
+- Earliest feasible production start.
+- Planned production completion.
+- Requested due date.
+- Delivery difference.
+- Number of allocated operations.
+- Number of unscheduled operations.
+- Material constraints.
+- Machine constraints.
+- Feasibility status.
+
+Statuses:
+
+ON_TIME:
+The complete order is scheduled to finish by the requested deadline.
+
+AT_RISK:
+The scheduled completion is before the deadline but within the configurable risk buffer.
+
+LATE:
+The scheduled completion is later than the requested deadline.
+
+NO_CAPACITY:
+The system cannot schedule the complete order within the configured horizon or due to missing required resources.
+
+Do not classify partially scheduled orders as ON_TIME.
+
+Never manufacture an unsupported probability or confidence percentage.
+
+Explain why an order is classified as late, at risk or unschedulable.
+
+## 11.10 PromiseDate output
+
+For every feasibility calculation, return:
+
+- Order identifier.
+- Feasibility result.
+- Earliest feasible completion.
+- Requested delivery date.
+- Estimated delivery date.
+- Total production time.
+- Total waiting time.
+- Machine assignments.
+- Operation sequence.
+- Bottlenecks.
+- Blocking constraints.
+- Explanation.
+
+Include a clear decision:
+
+CAN ACCEPT
+CAN ACCEPT WITH RISK
+DEADLINE CANNOT BE MET
+INSUFFICIENT CAPACITY DATA
+
+The platform must help managers understand the trade-offs before confirming a new customer order.
+
+## 11.11 Scheduling horizon
+
+Use a configurable planning horizon, with a default of 60 days.
+
+Always terminate scheduling cleanly if the horizon is exceeded.
+
+Never use an infinite search loop.
+
+---
+
+# 12. PRODUCTION PLANNING MODULE
+
+Create a complete production planning interface.
+
+Include:
+
+## Production Gantt chart
+
+Build an interactive Gantt chart.
+
+Rows represent machines.
+
+Horizontal timeline represents dates and times.
+
+Each production order operation is displayed as a task block.
+
+Show:
+
+- Order number.
+- Product name.
+- Operation name.
+- Machine.
+- Start time.
+- End time.
+- Duration.
+- Status.
+- Priority.
+
+Color-code status and priority.
+
+Include:
+
+- Zoom controls.
+- Date range filters.
+- Machine filters.
+- Order filters.
+- Today indicator.
+- Current-time indicator.
+- Tooltips.
+- Click-to-open operation details.
+- Highlight machine downtime.
+- Highlight scheduled maintenance.
+- Highlight overtime periods.
+
+The Gantt chart must use actual scheduling engine output.
+
+Do not create a static illustrative chart disconnected from the schedule.
+
+## Planning metrics
+
+Calculate:
+
+- Scheduled orders.
+- Unscheduled orders.
+- Late orders.
+- At-risk orders.
+- Total planned operation hours.
+- Available machine hours.
+- Machine utilization.
+- Waiting time.
+- Production makespan.
+- Machine bottleneck indicators.
+
+Machine utilization:
+
+Occupied scheduled production time / Available working time × 100
+
+Clearly define the selected time window and whether setup time is included.
+
+---
+
+# 13. DISRUPTIONOS SIMULATION ENGINE
+
+This module must simulate the effect of unexpected operational events on an existing schedule.
+
+The user must be able to run a scenario without changing the actual factory plan.
+
+Preserve the baseline schedule.
+
+Create a separate simulated schedule.
+
+Support these disruption types.
+
+## 13.1 Machine breakdown
+
+Inputs:
+
+- Affected machine.
+- Breakdown start time.
+- Expected repair completion.
+- Description.
+- Severity.
+
+Logic:
+
+1. Identify the machine.
+2. Create a downtime interval.
+3. Identify operations overlapping or dependent on the affected interval.
+4. Freeze completed operations.
+5. Preserve started/in-progress work as appropriate.
+6. Recalculate remaining operations.
+7. Check alternative compatible machines.
+8. Calculate the impact on customer orders.
+9. Generate a new schedule.
+
+Show the affected orders and their new estimated completion dates.
+
+## 13.2 Raw material delay
+
+Inputs:
+
+- Material.
+- Affected order(s).
+- Revised arrival time.
+- Description.
+
+Logic:
+
+- Update the scenario's material availability constraint.
+- Identify dependent production.
+- Delay affected operations when material is required.
+- Recalculate the production schedule.
+- Identify orders whose deadlines are affected.
+
+## 13.3 Worker or shift shortage
+
+Inputs:
+
+- Affected shift.
+- Affected machine or machine group.
+- Unavailable time period.
+- Explanation.
+
+For the MVP, represent this as an unavailable working interval for selected machines or shifts.
+
+Clearly label this as a shift-capacity simulation, not detailed individual workforce optimization.
+
+## 13.4 Urgent customer order
+
+Inputs:
+
+- Product.
+- Quantity.
+- Requested due date.
+- Priority.
+- Customer name.
+
+Logic:
+
+- Add the urgent order to the scenario.
+- Recalculate production.
+- Evaluate the effect on previously accepted orders.
+- Display which existing commitments may be delayed.
+
+## 13.5 Multiple simultaneous disruptions
+
+Support a scenario containing more than one event where possible.
+
+Validate overlapping constraints and avoid duplicate downtime intervals.
+
+---
+
+# 14. RECOVERY OPTIMIZATION ENGINE
+
+THIS IS THE SIGNATURE DIFFERENTIATOR OF THE APPLICATION.
+
+After generating the disrupted schedule, the system must evaluate several potential recovery strategies.
+
+Do not merely display recommendations generated by an LLM.
+
+The recommendations must be backed by schedule calculations.
+
+## Strategy A: Alternative machine allocation
+
+When a machine fails:
+
+- Find other compatible machines.
+- Check their capacity.
+- Calculate available time slots.
+- Reallocate eligible remaining operations.
+- Calculate the revised delivery dates.
+
+## Strategy B: Overtime scheduling
+
+Allow the planner to configure temporary overtime periods.
+
+Inputs:
+
+- Machine.
+- Additional working interval.
+- Overtime cost per hour.
+
+Logic:
+
+- Add temporary capacity only within the simulated scenario.
+- Recalculate schedules.
+- Calculate the extra cost.
+- Calculate delivery improvements.
+
+Never modify the actual recurring shift calendar when testing a scenario.
+
+## Strategy C: Order reprioritization
+
+Allow the planner to change the scheduling priority of affected orders.
+
+Logic:
+
+- Reorder ready operations.
+- Recalculate resource allocation.
+- Compare late-order count and total weighted tardiness.
+- Show which orders benefit and which orders are delayed.
+
+Do not silently change actual customer priorities.
+
+## Strategy D: Combined recovery
+
+Combine selected interventions, such as:
+
+- Alternative machine plus overtime.
+- Overtime plus priority adjustment.
+- Alternative machine plus overtime and priority adjustment.
+
+Show the resulting schedule and costs.
+
+## 14.1 Recovery evaluation
+
+Compare:
+
+1. Original baseline plan.
+2. Disrupted plan without recovery.
+3. Alternative-machine recovery.
+4. Overtime recovery.
+5. Reprioritized recovery.
+6. Combined recovery.
+
+Calculate for each plan:
+
+- Orders completed on time.
+- Orders at risk.
+- Orders delayed.
+- Total weighted tardiness.
+- Total overtime hours.
+- Estimated additional operating cost.
+- Number of unscheduled operations.
+- Production makespan.
+- Number of changed operation allocations.
+
+## 14.2 Transparent recommendation criteria
+
+Use a configurable, deterministic objective.
+
+First, prioritize the number of operations that can be scheduled.
+
+Then minimize weighted tardiness.
+
+Then minimize incremental overtime and operating cost.
+
+Then minimize unnecessary schedule changes.
+
+For example:
+
+Weighted tardiness:
+
+SUM of (priority weight × hours late) across orders.
+
+Estimated operating cost:
+
+SUM of machine operating hours × configured hourly operating cost.
+
+Overtime cost:
+
+SUM of overtime hours × configured overtime cost per hour.
+
+Schedule change count:
+
+Number of previously planned operations whose machine or time allocation changed.
+
+Use transparent, configurable penalty weights where a single comparison score is required.
+
+Show the metrics and score breakdown.
+
+Never label a heuristic solution "globally optimal".
+
+If cost assumptions are missing, do not invent rupee savings. Display operational metrics and explicitly state that financial estimates require configured rates.
+
+---
+
+# 15. SCENARIO COMPARISON INTERFACE
+
+Create a dedicated scenario comparison page.
+
+This should be one of the most visually impressive parts of the application.
+
+Display a side-by-side comparison.
+
+Example structure:
+
+BASELINE:
+- 10 orders.
+- Scheduled completion.
+- Available capacity.
+- Existing production cost.
+
+DISRUPTED:
+- Machine breakdown.
+- Affected orders.
+- Revised completion.
+- Unscheduled operations.
+- Additional delays.
+
+RECOVERY OPTION A:
+- Alternative machine.
+- Revised schedule.
+- Cost difference.
+- Order impact.
+
+RECOVERY OPTION B:
+- Overtime.
+- Revised schedule.
+- Cost difference.
+- Order impact.
+
+RECOVERY OPTION C:
+- Combined strategy.
+- Revised schedule.
+- Cost difference.
+- Order impact.
+
+Include:
+
+- Metric comparison cards.
+- Before/after Gantt chart.
+- Delay comparison.
+- Machine utilization comparison.
+- Affected order table.
+- Recovery strategy ranking.
+- Detailed decision explanation.
+
+Allow authorized users to save a scenario and choose a recovery plan for review.
+
+A simulation must not silently overwrite the baseline production schedule.
+
+If the user confirms an approved plan, implement an explicit authorization and application workflow.
+
+---
+
+# 16. ANALYTICS MODULE
+
+Create a useful manufacturing analytics dashboard.
+
+Include:
+
+## Production analytics
+
+- Total orders.
+- Orders completed.
+- Orders in progress.
+- Orders delayed.
+- On-time delivery percentage.
+- Average production lead time.
+- Total production hours.
+- Total waiting time.
+
+## Machine analytics
+
+- Machine utilization.
+- Machine downtime.
+- Available working hours.
+- Production hours.
+- Bottleneck machines.
+- Breakdown frequency where historical data exists.
+
+## Order analytics
+
+- Orders by priority.
+- Orders by status.
+- Delivery-risk distribution.
+- Orders by customer.
+- Late-order trends.
+
+## Recovery analytics
+
+- Disruption scenarios executed.
+- Most frequently affected machines.
+- Delay caused by disruptions.
+- Recovery strategy usage.
+- Overtime utilization.
+- Change in weighted tardiness.
+
+All charts must be calculated from stored database records or actual calculated scheduling results.
+
+Do not hardcode chart data into production components.
+
+Provide meaningful empty states when no historical data exists.
+
+---
+
+# 17. DASHBOARD DESIGN
+
+Build a professional executive overview.
+
+At the top display:
+
+- Factory name.
+- Date range.
+- Last schedule generation time.
+- Current factory operational status.
+
+KPI cards:
+
+1. Active Orders.
+2. On-Time Orders.
+3. At-Risk Orders.
+4. Delayed Orders.
+5. Machine Utilization.
+6. Scheduled Production Hours.
+
+Dashboard sections:
+
+### Production Overview
+
+Show scheduled production versus available capacity.
+
+### Delivery Risk
+
+Show upcoming orders that may miss their deadlines.
+
+### Machine Health
+
+Show available, running, maintenance and down machines.
+
+### Production Timeline
+
+Show upcoming scheduled operations.
+
+### Bottleneck Detection
+
+Show the machines with the highest scheduled utilization and constrained available capacity.
+
+### Recent Disruptions
+
+Show recent simulation events and their impacts.
+
+### Recommended Actions
+
+Present actionable insights based on actual calculations.
+
+Example:
+
+"CNC-02 is the current bottleneck. Three orders require this resource within the next 24 hours."
+
+Generate such statements from actual schedule analysis.
+
+Never hardcode these messages.
+
+---
+
+# 18. AI ASSISTANCE — OPTIONAL, CONTROLLED LAYER
+
+Add an optional AI explanation assistant after the deterministic platform works.
+
+The AI layer may:
+
+- Explain a scheduling result.
+- Summarize an operational disruption.
+- Translate technical reports into understandable language.
+- Explain why a delivery deadline is infeasible.
+- Summarize differences between recovery strategies.
+- Answer questions based on the authenticated factory's data.
+
+It must not:
+
+- Invent machine capacity.
+- Invent production durations.
+- Fabricate material availability.
+- Change an order's priority without user authorization.
+- Make unsupported delivery promises.
+- Overwrite calculated schedules.
+
+AI should receive structured and validated results from the scheduling engine.
+
+AI responses must reference the calculations it was given.
+
+If an AI provider API key is unavailable, all core functionality must continue to work.
+
+Do not make the entire platform dependent on an AI API.
+
+Never expose an API key in the browser.
+
+---
+
+# 19. DEMONSTRATION FACTORY AND SEED DATA
+
+Create a complete demonstration dataset.
+
+Factory name:
+
+Apex Precision Manufacturing.
+
+Industry:
+
+Automotive Component Manufacturing.
+
+Currency:
+
+INR.
+
+Timezone:
+
+Asia/Kolkata.
+
+Seed at least:
+
+- 5 production machines.
+- 3 shifts or clearly defined working schedules.
+- 4 different products.
+- 3 to 6 operations per production route.
+- 8 to 12 customer orders.
+- At least 2 alternative-machine assignments.
+- Material requirements for selected orders.
+- Different order priorities.
+- At least one planned maintenance period.
+
+Create realistic sample products:
+
+1. Automotive Mounting Bracket.
+2. Precision Shaft.
+3. Industrial Connector Housing.
+4. Steel Support Plate.
+
+Create realistic machine examples:
+
+- LASER-CUT-01.
+- CNC-01.
+- CNC-02.
+- DRILL-01.
+- ASSEMBLY-01.
+- FINISH-01.
+
+Create realistic routing dependencies and processing times.
+
+Create a scenario that demonstrates a machine failure in which:
+
+- Multiple orders are affected.
+- At least one order has an alternative compatible machine.
+- An additional recovery option is available.
+- At least one deadline changes after disruption.
+- The system can compare recovery choices.
+
+Use a reproducible seed-data process.
+
+Keep seed dates relative to the current date or generate them through a controlled seed script so the demo does not become permanently outdated.
+
+Do not present sample data as actual factory measurements.
+
+Clearly label the demonstration environment as sample data.
+
+---
+
+# 20. SAMPLE DEMONSTRATION WORKFLOW
+
+Build the application so judges can follow this complete workflow.
+
+## Step 1: Open the dashboard
+
+Show the Apex Precision Manufacturing factory and current operating metrics.
+
+## Step 2: Inspect factory resources
+
+Show available machines, capabilities, assigned shifts, and working calendars.
+
+## Step 3: Open customer orders
+
+Select an order or create a new proposed customer order.
+
+## Step 4: Evaluate the delivery promise
+
+The PromiseDate engine calculates:
+
+- Production routing.
+- Processing time.
+- Machine availability.
+- Operation dependencies.
+- Earliest completion.
+- Delivery feasibility.
+
+Show whether the order can be accepted by the requested date.
+
+## Step 5: Generate production plan
+
+Generate a finite-capacity schedule.
+
+Display machine allocations and scheduled operations on the Gantt chart.
+
+## Step 6: Open DisruptionOS
+
+Choose a machine breakdown event.
+
+Select the machine and specify the breakdown start and expected repair completion.
+
+## Step 7: Calculate disruption impact
+
+Show:
+
+- Affected orders.
+- Delayed operations.
+- Revised delivery dates.
+- Unavailable capacity.
+- New bottlenecks.
+
+## Step 8: Explore recovery strategies
+
+Evaluate alternate machine allocation, overtime and reprioritization.
+
+## Step 9: Compare strategies
+
+Display the before-and-after metrics and Gantt chart.
+
+## Step 10: Save selected scenario
+
+Save the scenario and its calculated results.
+
+The complete workflow must work without manually changing database records.
+
+---
+
+# 21. APPLICATION ROUTES
+
+Build the following application routes.
+
+- /login
+- /dashboard
+- /orders
+- /orders/new
+- /orders/[id]
+- /promisedate
+- /production
+- /production/schedule
+- /factory
+- /factory/machines
+- /factory/shifts
+- /factory/products
+- /factory/routes
+- /disruptionos
+- /disruptionos/new
+- /disruptionos/[id]
+- /scenarios
+- /analytics
+- /settings
+
+Use consistent layouts and access control.
+
+Avoid duplicate implementations of the same component.
+
+---
+
+# 22. API AND SERVICE ARCHITECTURE
+
+Use clear separation between UI, business logic and database access.
+
+Suggested organization:
+
+src/
+  app/
+  components/
+  features/
+    dashboard/
+    orders/
+    factory/
+    production/
+    promisedate/
+    disruptionos/
+    analytics/
+  lib/
+    supabase/
+    scheduler/
+    simulator/
+    optimizer/
+    validations/
+    services/
+    utilities/
+  types/
+
+Within the scheduler module, create independent functions such as:
+
+- validateScheduleInput()
+- buildOperationInstances()
+- expandShiftCalendars()
+- subtractUnavailableIntervals()
+- calculateOperationDuration()
+- findEarliestAvailableSlot()
+- selectBestCompatibleMachine()
+- generateProductionSchedule()
+- calculateDeliveryFeasibility()
+- calculateScheduleMetrics()
+
+Within the simulator module, create functions such as:
+
+- validateDisruption()
+- applyDisruption()
+- identifyAffectedOperations()
+- identifyAffectedOrders()
+- generateDisruptedSchedule()
+- generateRecoveryCandidates()
+- compareRecoveryPlans()
+- calculateRecoveryMetrics()
+- explainRecoveryDecision()
+
+Use typed request and response objects.
+
+Validate data with Zod.
+
+Handle errors properly.
+
+Use server-side database access for sensitive operations.
+
+Do not duplicate scheduling logic between frontend components and backend services.
+
+---
+
+# 23. FUNCTIONALITY AND QUALITY REQUIREMENTS
+
+Every major user interaction must work.
+
+Implement:
+
+- CRUD forms.
+- Search and filters.
+- Database persistence.
+- Table pagination.
+- Form validation.
+- Permission checks.
+- Error states.
+- Loading states.
+- User feedback.
+- Scenario persistence.
+- Dynamic calculations.
+- Real chart data.
+- Gantt interactions.
+- Scenario comparison.
+- Database migration scripts.
+
+Do not create fake functionality.
+
+Do not use static arrays as production data sources.
+
+Seed data is allowed for demonstration, but it must be stored and processed through the actual application workflow.
+
+Every displayed result must be connected to real application state or a reproducible calculation.
+
+---
+
+# 24. ERROR HANDLING AND EDGE CASES
+
+Implement safeguards for:
+
+- No compatible machine.
+- Insufficient machine capacity.
+- Operation longer than any continuous shift.
+- Missing production route.
+- Missing material.
+- Missing expected material delivery date.
+- Invalid shift configuration.
+- Overlapping maintenance periods.
+- Overlapping machine reservations.
+- Breakdown overlapping active production.
+- Invalid order quantities.
+- Invalid deadlines.
+- Completed order being rescheduled.
+- Invalid user permissions.
+- Planning horizon exceeded.
+- Empty factory.
+- Empty analytics data.
+- Failed database connection.
+
+For every unscheduled operation, return a meaningful reason.
+
+Never silently omit a failed operation.
+
+Handle partial scheduling carefully.
+
+---
+
+# 25. SECURITY REQUIREMENTS
+
+Implement:
+
+- Supabase authentication.
+- Role-based authorization.
+- PostgreSQL Row Level Security.
+- Organization-based data isolation.
+- Server-side validation.
+- Secure environment variables.
+- Proper API error responses.
+- Secure file handling if file uploads are introduced.
+- Input sanitization.
+- Protected administrative actions.
+
+Never commit:
+
+- .env files.
+- Supabase service-role keys.
+- Private API keys.
+- User credentials.
+- Secret tokens.
+
+Create a .env.example containing placeholders only.
+
+---
+
+# 26. TESTING REQUIREMENTS
+
+Use Vitest or another compatible testing framework for the scheduling engine.
+
+Create meaningful unit tests.
+
+Essential test cases:
+
+1. Processing time calculation.
+2. Setup-time inclusion.
+3. Machine compatibility.
+4. Operation precedence.
+5. Shift availability.
+6. Shift breaks.
+7. Overnight shifts.
+8. Machine downtime.
+9. Existing machine reservation.
+10. Alternative machine assignment.
+11. Material availability.
+12. Order priority.
+13. Deadline classification.
+14. Unscheduled operation handling.
+15. Planning horizon termination.
+16. Breakdown impact.
+17. Overtime scheduling.
+18. Reprioritization.
+19. Completed-operation preservation.
+20. Deterministic scheduling.
+
+Add integration tests for key application workflows.
+
+Add end-to-end tests for:
+
+- Creating a customer order.
+- Evaluating a delivery promise.
+- Generating a production schedule.
+- Creating a machine breakdown scenario.
+- Comparing recovery options.
+- Saving a scenario.
+
+Check the following invariants after every generated schedule:
+
+- No machine is assigned overlapping operations.
+- Every operation uses a compatible machine.
+- Operation dependencies are respected.
+- Machine downtime is respected.
+- Working shifts are respected.
+- Completed operations are not moved.
+- The completion date corresponds to the end of the final required operation.
+- No operation is incorrectly classified as completed.
+- All unscheduled work has an explanation.
+
+---
+
+# 27. PERFORMANCE AND RELIABILITY
+
+Design for small and medium-sized factories.
+
+Initial target:
+
+- Hundreds of orders.
+- Dozens of machines.
+- Thousands of production operations.
+- Multiple simulation scenarios.
+
+Use efficient interval calculations.
+
+Avoid unnecessary full database reloads.
+
+Paginate large tables.
+
+Keep the scheduling engine independent and testable.
+
+Add a configurable maximum planning horizon.
+
+Do not promise mathematically optimal schedules unless an exact optimization solver has actually produced and validated one.
+
+---
+
+# 28. GITHUB AND CHALLENGE SUBMISSION CONSTRAINTS
+
+This application is being developed for a software-building challenge.
+
+Strictly observe:
+
+1. Public GitHub repository.
+2. Repository size below 10 MB.
+3. Exactly one Git branch.
+4. Git/GitHub configured before development.
+5. Publicly deployed application.
+6. Complete source code.
+7. README.md documentation.
+8. Maximum two submission attempts.
+
+Use main as the only branch for a new repository.
+
+Do not create feature branches, development branches, or temporary Git branches.
+
+If working inside an existing repository, inspect its state before modifying branch configuration. Do not delete existing user branches or overwrite existing work without permission.
+
+Keep the repository lightweight.
+
+Do not commit:
+
+- node_modules
+- .next
+- build output
+- coverage reports
+- large binary datasets
+- unnecessary images
+- local environment files
+
+Use CSS, Lucide icons and lightweight SVG illustrations rather than large image assets.
+
+Add an appropriate .gitignore.
+
+Add a dependency lockfile.
+
+Check the tracked repository size before submission.
+
+Do not fabricate a public GitHub repository URL or deployment URL.
+
+---
+
+# 29. DEPLOYMENT
+
+Prepare the project for Vercel deployment.
+
+Prepare Supabase configuration.
+
+Create:
+
+- Database migrations.
+- Seed scripts.
+- Environment variable documentation.
+- Deployment instructions.
+- Build validation.
+- Production error handling.
+
+Required environment variables should be documented in .env.example.
+
+Never expose secret values.
+
+Verify the application builds successfully.
+
+Verify database connection and authentication.
+
+Verify the demo workflow after deployment.
+
+If deployment credentials or account access are unavailable, complete deployment preparation and provide exact instructions for the owner to finish deployment.
+
+Never claim deployment succeeded unless it has actually been verified.
+
+---
+
+# 30. README DOCUMENTATION
+
+Generate a professional README.md.
+
+Include:
+
+1. Project title.
+2. Project overview.
+3. Problem statement.
+4. Chosen vertical: Industrial / Business.
+5. Real-world problem.
+6. Proposed solution.
+7. Product modules.
+8. Main functionality.
+9. Architecture diagram.
+10. Technology stack.
+11. Database design.
+12. Scheduling engine explanation.
+13. Disruption simulation methodology.
+14. Recovery optimization methodology.
+15. Setup instructions.
+16. Environment variables.
+17. Database migration instructions.
+18. Seed-data instructions.
+19. Local development instructions.
+20. Testing instructions.
+21. Deployment instructions.
+22. Application screenshots.
+23. Assumptions and limitations.
+24. Future scope.
+
+Use Mermaid diagrams where useful.
+
+Explain the assumptions behind the initial scheduling heuristic.
+
+Clearly distinguish existing functionality from future features.
+
+---
+
+# 31. DEVELOPMENT EXECUTION PLAN
+
+Do not attempt to build the entire application as disconnected code in one step.
+
+Implement it in the following sequence while maintaining a working application throughout.
+
+## PHASE 1 — PROJECT FOUNDATION
+
+- Inspect project directory.
+- Check Git configuration.
+- Establish the main branch for a new repository.
+- Initialize Next.js.
+- Configure TypeScript.
+- Configure Tailwind.
+- Install required dependencies.
+- Configure Supabase.
+- Build application shell.
+- Build navigation.
+- Create the database migrations.
+- Create initial authentication.
+
+Deliverable: A running, structured project.
+
+## PHASE 2 — FACTORY DATA MANAGEMENT
+
+- Factory setup.
+- Machine management.
+- Shift management.
+- Product management.
+- Routing management.
+- Order management.
+- Seed demonstration factory.
+
+Deliverable: Complete factory configuration and order management.
+
+## PHASE 3 — PROMISEDATE ENGINE
+
+- Implement factory calendars.
+- Implement machine availability.
+- Implement processing duration calculations.
+- Implement operation dependencies.
+- Implement machine allocation.
+- Implement finite-capacity scheduling.
+- Implement delivery feasibility.
+- Write unit tests.
+
+Deliverable: A working production scheduling engine.
+
+## PHASE 4 — PRODUCTION PLANNING
+
+- Build production timeline.
+- Build Gantt chart.
+- Build machine schedule view.
+- Build order delivery-risk view.
+- Build production metrics.
+
+Deliverable: A connected production planning interface.
+
+## PHASE 5 — DISRUPTIONOS
+
+- Build disruption creation forms.
+- Implement machine downtime.
+- Implement material delay.
+- Implement shift-capacity disruption.
+- Implement urgent order simulation.
+- Identify affected operations.
+- Calculate delayed orders.
+
+Deliverable: A functional disruption simulator.
+
+## PHASE 6 — RECOVERY OPTIMIZATION
+
+- Alternative machine scheduling.
+- Overtime scheduling.
+- Priority-based rescheduling.
+- Combined strategies.
+- Scenario comparison.
+- Recovery decision explanation.
+
+Deliverable: The main project differentiator.
+
+## PHASE 7 — ANALYTICS AND OPTIONAL AI
+
+- Executive dashboard.
+- Machine analytics.
+- Delivery analytics.
+- Bottleneck analytics.
+- Recovery analytics.
+- Optional AI explanations.
+
+Deliverable: A complete decision-intelligence interface.
+
+## PHASE 8 — QUALITY AND DEPLOYMENT
+
+- Execute all tests.
+- Resolve errors.
+- Validate data integrity.
+- Test role access.
+- Check repository size.
+- Prepare README.
+- Prepare deployment.
+- Verify public application.
+
+Deliverable: A complete, competition-ready software product.
+
+---
+
+# 32. NON-NEGOTIABLE DEVELOPMENT RULES
+
+Follow these instructions throughout development.
+
+1. Do not build a generic dashboard with static data.
+
+2. Do not use fabricated production metrics.
+
+3. Do not implement delivery predictions using arbitrary formulas disconnected from machine schedules.
+
+4. Do not assign incompatible machines.
+
+5. Do not permit machine-time overlaps.
+
+6. Do not schedule operations outside valid working intervals.
+
+7. Do not move completed production work during recovery simulation.
+
+8. Do not overwrite the baseline plan during scenario simulation.
+
+9. Do not show an AI-generated recommendation as a mathematically verified schedule.
+
+10. Do not make external AI services mandatory for core functionality.
+
+11. Do not create buttons that do nothing.
+
+12. Do not leave important pages unfinished while claiming the system is complete.
+
+13. Do not hide errors. Handle them and explain them.
+
+14. Do not make unsupported claims of optimality or quantified savings.
+
+15. Do not use hardcoded frontend data as a substitute for backend functionality.
+
+16. Do not create additional Git branches.
+
+17. Do not expose secret credentials.
+
+18. Do not sacrifice working functionality for visual appearance.
+
+19. Maintain a consistent and professional industrial design language.
+
+20. Test all core calculations before considering the project complete.
+
+---
+
+# 33. FINAL ACCEPTANCE CRITERIA
+
+The product is considered ready only when all these conditions are satisfied.
+
+### Factory configuration
+
+- An administrator can configure a factory.
+- Machines can be created and assigned shifts.
+- Products and routing operations can be created.
+- Machine capabilities are enforced.
+
+### Order management
+
+- A customer order can be created.
+- The order is stored in PostgreSQL.
+- The order can be evaluated against production capacity.
+
+### PromiseDate
+
+- The scheduling engine generates actual machine allocations.
+- Operation dependencies are respected.
+- Machine calendars are respected.
+- Delivery feasibility is calculated.
+- Unscheduled work is explained.
+- The Gantt chart reflects calculated schedules.
+
+### DisruptionOS
+
+- A machine failure can be simulated.
+- Affected operations are identified.
+- Affected orders are identified.
+- The remaining production plan is recalculated.
+- Alternative recovery approaches can be evaluated.
+
+### Recovery optimization
+
+- Alternative-machine recovery works.
+- Overtime recovery works.
+- Reprioritization works.
+- Strategies can be compared.
+- Recovery recommendations have a transparent calculation basis.
+
+### Persistence
+
+- Factory information is stored.
+- Orders are stored.
+- Scenarios are stored.
+- Calculated results can be retrieved.
+
+### Quality
+
+- Core scheduling tests pass.
+- No conflicting machine reservations exist.
+- Proper authorization is enforced.
+- The application handles missing data and invalid inputs.
+- The production build succeeds.
+
+### Submission
+
+- Public repository.
+- Single Git branch.
+- Repository under 10 MB.
+- Public live deployment.
+- Complete source code.
+- Professional README.
+
+---
+
+# 34. FINAL PRODUCT EXPECTATION
+
+The final result must look and behave like a genuine industrial SaaS product.
+
+The judges should be able to understand the following within a few minutes:
+
+1. What production problem does PromiseDate solve?
+2. How does it determine whether a factory can meet an order deadline?
+3. How does it construct a realistic production schedule?
+4. What happens when a critical machine fails?
+5. How does DisruptionOS calculate the consequences?
+6. How does it compare different recovery strategies?
+7. Why should a factory manager trust the recommendation?
+
+The most important demonstration must be:
+
+**A new customer order arrives → PromiseDate calculates whether the factory can deliver → A valid production schedule is generated → A machine breaks down → DisruptionOS calculates affected orders → Alternative recovery plans are generated → The manager compares the plans and chooses a recovery strategy.**
+
+This entire workflow must be functional.
+
+Build this as a coherent, original, maintainable, secure, and deployable software product.
+
+Start by inspecting the current repository and environment.
+
+Then implement Phase 1 and continue through the roadmap without abandoning earlier functionality.
+
+At the end of each phase, run relevant tests, fix errors, and report:
+- What was implemented.
+- Which files were created or changed.
+- Which tests passed.
+- Which features remain.
+- Any external credentials or configuration still required.
+
+Do not claim a feature is complete until it has been implemented and verified.
+
+**Build PromiseDate. Make production decisions intelligent. Make disruption recovery explainable.**
